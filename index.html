@@ -466,11 +466,154 @@ body.tv-mode .brand-title { font-size: 20px; }
   .tv-dock { display: none !important; }
 }
 
+/* Entry Disclaimer Gate Modal */
+.disclaimer-backdrop {
+  position: fixed; inset: 0; z-index: 2000;
+  background: rgba(7, 38, 52, 0.72);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px; opacity: 1; transition: opacity 0.22s ease;
+}
+.disclaimer-backdrop.closing { opacity: 0; pointer-events: none; }
+.disclaimer-backdrop.hidden { display: none; }
+.disclaimer-modal {
+  width: 100%; max-width: 560px;
+  max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px);
+  background: var(--surface); border-radius: 18px; overflow: hidden;
+  box-shadow: 0 24px 64px rgba(7, 38, 52, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.16);
+  display: flex; flex-direction: column; outline: none;
+  animation: disclaimerPop 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes disclaimerPop {
+  from { opacity: 0; transform: translateY(14px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes disclaimerNudge {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+.disclaimer-ack.nudge {
+  animation: disclaimerNudge 0.28s ease;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgba(11, 79, 108, 0.16);
+}
+.disclaimer-header {
+  background: linear-gradient(135deg, #07384d 0%, #0b4f6c 55%, #126d68 100%);
+  color: #fff; padding: 20px 22px 18px; flex-shrink: 0;
+}
+.disclaimer-eyebrow {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.28);
+  padding: 4px 10px; border-radius: 999px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.03em; margin-bottom: 10px;
+}
+.disclaimer-header h2 {
+  margin: 0 0 6px; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25;
+}
+.disclaimer-header p {
+  margin: 0; font-size: 13px; line-height: 1.45; color: rgba(255, 255, 255, 0.9);
+}
+.disclaimer-body {
+  padding: 16px 22px 14px; overflow-y: auto; flex: 1;
+  display: flex; flex-direction: column; gap: 11px;
+}
+.disclaimer-body::-webkit-scrollbar { width: 6px; }
+.disclaimer-body::-webkit-scrollbar-thumb { background: #c5d5d2; border-radius: 10px; }
+.disclaimer-item {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 13px 14px; border-radius: 13px; border: 1px solid var(--border);
+}
+.disclaimer-item.ai {
+  background: #f0f9ff; border-color: #bae6fd; border-left: 4px solid var(--brand);
+}
+.disclaimer-item.risk {
+  background: var(--amber-bg); border-color: var(--amber-border); border-left: 4px solid #ea580c;
+}
+.disclaimer-ico {
+  width: 36px; height: 36px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;
+}
+.disclaimer-item.ai .disclaimer-ico { background: #e0f2fe; }
+.disclaimer-item.risk .disclaimer-ico { background: #ffedd5; }
+.disclaimer-item h3 {
+  margin: 0 0 4px; font-size: 13.5px; font-weight: 800; line-height: 1.3;
+}
+.disclaimer-item.ai h3 { color: var(--brand-dark); }
+.disclaimer-item.risk h3 { color: #7c2d12; }
+.disclaimer-item p {
+  margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--text);
+}
+.disclaimer-footer {
+  padding: 14px 22px 16px; background: var(--surface-alt);
+  border-top: 1px solid var(--border); flex-shrink: 0;
+}
+.disclaimer-ack {
+  display: flex; align-items: flex-start; gap: 11px;
+  padding: 11px 13px; border-radius: 12px; margin-bottom: 12px;
+  background: #fff; border: 1.5px solid #cbd5e1; cursor: pointer;
+  user-select: none; transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+}
+.disclaimer-ack:hover { border-color: var(--brand); }
+.disclaimer-ack:focus-within {
+  border-color: var(--brand); box-shadow: 0 0 0 3px rgba(11, 79, 108, 0.14);
+}
+.disclaimer-ack.checked {
+  background: #ecfdf5; border-color: var(--emerald);
+  box-shadow: 0 0 0 3px rgba(21, 122, 110, 0.12);
+}
+.disclaimer-ack input[type="checkbox"] {
+  width: 19px; height: 19px; margin: 1px 0 0; accent-color: var(--emerald);
+  flex-shrink: 0; cursor: pointer;
+}
+.disclaimer-ack span {
+  font-size: 12.5px; line-height: 1.45; color: var(--text);
+}
+.disclaimer-btn {
+  width: 100%; border: none; border-radius: 12px; padding: 12px 18px;
+  font-size: 14px; font-weight: 800; font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  background: linear-gradient(135deg, #0b4f6c 0%, #157a6e 100%); color: #fff;
+  box-shadow: 0 6px 18px rgba(11, 79, 108, 0.28);
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease, background 0.16s ease;
+}
+.disclaimer-btn:hover:not(:disabled) {
+  transform: translateY(-1px); box-shadow: 0 8px 22px rgba(11, 79, 108, 0.36); filter: brightness(1.04);
+}
+.disclaimer-btn:active:not(:disabled) { transform: translateY(0); }
+.disclaimer-btn:disabled {
+  background: #cbd5e1; color: #64748b; box-shadow: none; cursor: not-allowed;
+}
+.disclaimer-hint {
+  text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 8px; min-height: 16px;
+}
+.disclaimer-hint.ready { color: var(--emerald); font-weight: 600; }
+
+@media (max-width: 768px) {
+  .disclaimer-backdrop { padding: 10px; }
+  .disclaimer-modal { max-height: calc(100dvh - 20px); border-radius: 15px; }
+  .disclaimer-header { padding: 15px 16px 14px; }
+  .disclaimer-header h2 { font-size: 17px; }
+  .disclaimer-header p { font-size: 12px; }
+  .disclaimer-body { padding: 12px 16px 10px; gap: 10px; }
+  .disclaimer-item { padding: 11px 12px; gap: 10px; }
+  .disclaimer-ico { width: 32px; height: 32px; font-size: 16px; }
+  .disclaimer-item h3 { font-size: 13px; }
+  .disclaimer-item p { font-size: 12px; }
+  .disclaimer-footer { padding: 12px 16px calc(14px + env(safe-area-inset-bottom)); }
+  .disclaimer-ack { padding: 10px 11px; margin-bottom: 10px; }
+  .disclaimer-ack span { font-size: 12px; }
+  .disclaimer-btn { padding: 11px 14px; font-size: 13.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .disclaimer-modal, .disclaimer-backdrop, .disclaimer-ack.nudge { animation: none; transition: none; }
+}
+
 /* Print Cheat-Sheet (@media print) */
 #print-sheet { display: none; }
 @media print {
   html, body { height: auto !important; overflow: visible !important; background: #fff !important; }
-  .app-shell, .detail-backdrop, .tv-dock { display: none !important; }
+  .app-shell, .detail-backdrop, .tv-dock, .disclaimer-backdrop { display: none !important; }
   #print-sheet { display: block !important; padding: 14px; font-size: 11pt; color: #111; }
   #print-sheet h1 { font-size: 18pt; color: #07384d; margin: 0 0 4px; }
   #print-sheet h2 { font-size: 13pt; color: #0b4f6c; border-bottom: 1.5px solid #0b4f6c; padding-bottom: 3px; margin: 14px 0 6px; page-break-after: avoid; }
@@ -484,7 +627,7 @@ body.tv-mode .brand-title { font-size: 20px; }
 </head>
 <body data-mobile-view="guide">
 
-<div class="app-shell">
+<div class="app-shell" id="appShell" inert aria-hidden="true">
   <!-- Top Header -->
   <header class="topbar">
     <div class="brand-block">
@@ -571,7 +714,7 @@ body.tv-mode .brand-title { font-size: 20px; }
 </div>
 
 <!-- TV Presentation Floating Dock -->
-<div class="tv-dock" id="tvDock">
+<div class="tv-dock" id="tvDock" inert aria-hidden="true">
   <button class="tv-nav-btn" id="tvPrev">← Prev Day</button>
   <span class="tv-label" id="tvLabel">All 8 Days Overview</span>
   <button class="tv-nav-btn" id="tvNext">Next Day →</button>
@@ -579,7 +722,7 @@ body.tv-mode .brand-title { font-size: 20px; }
 </div>
 
 <!-- Detail Inspector Slide-Over Modal -->
-<div class="detail-backdrop" id="detailBackdrop">
+<div class="detail-backdrop" id="detailBackdrop" inert aria-hidden="true">
   <div class="detail-sheet" role="dialog" aria-modal="true">
     <div class="detail-hero">
       <img id="detImg" src="" alt="" />
@@ -590,6 +733,47 @@ body.tv-mode .brand-title { font-size: 20px; }
       <button class="detail-close" id="detClose" aria-label="Close details">&times;</button>
     </div>
     <div class="detail-body" id="detBody"></div>
+  </div>
+</div>
+
+<!-- Entry Disclaimer Gate Modal -->
+<div class="disclaimer-backdrop" id="disclaimerBackdrop">
+  <div class="disclaimer-modal" id="disclaimerModal" role="dialog" aria-modal="true" aria-labelledby="disclaimerTitle" aria-describedby="disclaimerDesc" tabindex="-1">
+    <div class="disclaimer-header">
+      <div class="disclaimer-eyebrow">🏔️ Madeira 2027 · Quick Heads-Up</div>
+      <h2 id="disclaimerTitle">Welcome to the Madeira 2027 Guide!</h2>
+      <p id="disclaimerDesc">Before you dive into the map, walks, and day plans, please take a quick moment to read and acknowledge two friendly notes.</p>
+    </div>
+
+    <div class="disclaimer-body">
+      <div class="disclaimer-item ai">
+        <div class="disclaimer-ico" aria-hidden="true">🤖</div>
+        <div>
+          <h3>1. AI-Generated Guide — Please Double-Check Details</h3>
+          <p>This interactive guide was put together with the help of AI as a handy starting point for inspiration and planning. While it aims to be accurate, AI can occasionally get details wrong or out of date — such as bus routes and timetables, trail closures, SIMplifica permit fees, opening hours, or prices. Please always verify important details with official and trusted sources (like IFCN, SIMplifica, SIGA, or tour operators) before booking or relying on anything here.</p>
+        </div>
+      </div>
+
+      <div class="disclaimer-item risk">
+        <div class="disclaimer-ico" aria-hidden="true">🥾</div>
+        <div>
+          <h3>2. Undertake Walks &amp; Activities at Your Own Risk</h3>
+          <p>Madeira's mountain peaks, levadas, coastal cliffs, and ocean pools are incredible, but they can involve steep drops, exposed paths, fast-changing weather, and strong surf. Anyone using this guide chooses and undertakes walks, travel, and activities entirely at their own risk, based on their own fitness, gear, and local conditions on the day. This page is shared purely for informal planning, and the publisher accepts no responsibility or liability for any injury, loss, or damages incurred.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="disclaimer-footer">
+      <label class="disclaimer-ack" id="disclaimerAckLabel" for="disclaimerAck">
+        <input type="checkbox" id="disclaimerAck" />
+        <span><strong>I understand and acknowledge both notes above</strong> — this content is AI-generated and should be verified from trusted sources, and I undertake any walks or activities entirely at my own risk.</span>
+      </label>
+      <button type="button" class="disclaimer-btn" id="disclaimerContinue" disabled>
+        <span>Continue to Madeira 2027 Guide</span>
+        <span aria-hidden="true">→</span>
+      </button>
+      <div class="disclaimer-hint" id="disclaimerHint" aria-live="polite">Please tick the box above to unlock the guide.</div>
+    </div>
   </div>
 </div>
 
@@ -1299,7 +1483,7 @@ function buildPrintSheet() {
     <div><strong>Dates:</strong> Mon 8 Mar – Wed 17 Mar 2027 (8 Optional Day Plans: Tue 9 – Tue 16 Mar, 09:00–17:00; Arrival/Departure unscheduled) · <strong>Base Villa:</strong> ${DATA.villa.address} (${DATA.villa.coords[0].toFixed(5)}, ${DATA.villa.coords[1].toFixed(5)})</div>
     <div class="p-alert">
       <strong>URGENT SIMPLIFICA ALERT:</strong> March 2027 PR trail slots (180-day window) are OPEN NOW at <strong>simplifica.madeira.gov.pt</strong>. Book your own permits for whichever walks you want to do — PR1 (€10.50), PR6/6.1 (€4.50–€9), PR8 (€4.50) &amp; PR11 (€4.50) — and download QR codes offline! (Dates finish 2 weeks before 1 Apr 2027 fee hike.)<br>
-      <strong>SELF-GUIDED:</strong> Unguided optional plans — book your own permits, shuttles &amp; tickets independently.<br>
+      <strong>SELF-GUIDED &amp; AI-GENERATED:</strong> This guide was created with AI for informal planning — always verify routes, trail status, timetables, and fees with official sources. All walks and activities are undertaken entirely at your own risk; the publisher accepts no responsibility for any injury, loss, or damages.<br>
       <strong>👥 EXPLICIT GROUP ITEMS ONLY:</strong> Large restaurant table reservations (8+ seats, 1–2 weeks ahead), 4-player Padel courts, or explicitly opted-in private vehicle/boat charters.<br>
       <strong>SUNDAY 14 MAR NOTE:</strong> Monte Toboggan &amp; Mercado dos Lavradores are CLOSED Sundays (scheduled Tue 9 Mar instead).
     </div>
@@ -1427,8 +1611,92 @@ document.getElementById('tvExit').onclick = () => setTvMode(false);
 document.getElementById('tvPrev').onclick = () => selectDay(state.selectedDay <= 0 ? 8 : state.selectedDay - 1);
 document.getElementById('tvNext').onclick = () => selectDay(state.selectedDay >= 8 ? 0 : state.selectedDay + 1);
 
+// Entry Disclaimer Gate
+let disclaimerAccepted = false;
+
+function initDisclaimerGate() {
+  const backdrop = document.getElementById('disclaimerBackdrop');
+  const modal = document.getElementById('disclaimerModal');
+  const checkbox = document.getElementById('disclaimerAck');
+  const ackLabel = document.getElementById('disclaimerAckLabel');
+  const continueBtn = document.getElementById('disclaimerContinue');
+  const hint = document.getElementById('disclaimerHint');
+  const gatedEls = [
+    document.getElementById('appShell'),
+    document.getElementById('tvDock'),
+    document.getElementById('detailBackdrop')
+  ];
+
+  // Reset checkbox explicitly in case browser restores form state on Back/Forward cache
+  checkbox.checked = false;
+  continueBtn.disabled = true;
+  ackLabel.classList.remove('checked');
+
+  function syncAckState() {
+    const checked = checkbox.checked;
+    ackLabel.classList.toggle('checked', checked);
+    continueBtn.disabled = !checked;
+    hint.classList.toggle('ready', checked);
+    hint.textContent = checked
+      ? 'All set — click above to start exploring Madeira!'
+      : 'Please tick the box above to unlock the guide.';
+  }
+
+  function nudgeAck() {
+    ackLabel.classList.remove('nudge');
+    void ackLabel.offsetWidth;
+    ackLabel.classList.add('nudge');
+    checkbox.focus();
+  }
+
+  checkbox.addEventListener('change', syncAckState);
+
+  // Clicking outside the modal gently prompts the user to tick the box rather than closing
+  backdrop.addEventListener('click', e => {
+    if (e.target === backdrop) nudgeAck();
+  });
+
+  continueBtn.addEventListener('click', () => {
+    if (!checkbox.checked) {
+      nudgeAck();
+      return;
+    }
+    disclaimerAccepted = true;
+    gatedEls.forEach(el => {
+      if (!el) return;
+      el.removeAttribute('inert');
+      el.removeAttribute('aria-hidden');
+    });
+    backdrop.classList.add('closing');
+    setTimeout(() => {
+      backdrop.classList.add('hidden');
+      backdrop.classList.remove('closing');
+      map.invalidateSize();
+      const firstTab = document.querySelector('.tab-btn.active');
+      if (firstTab) firstTab.focus();
+    }, 220);
+  });
+
+  // Move focus into the dialog on load
+  requestAnimationFrame(() => modal.focus());
+}
+
 // Keyboard Navigation
 document.addEventListener('keydown', e => {
+  if (!disclaimerAccepted) {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      const ackLabel = document.getElementById('disclaimerAckLabel');
+      const checkbox = document.getElementById('disclaimerAck');
+      if (ackLabel) {
+        ackLabel.classList.remove('nudge');
+        void ackLabel.offsetWidth;
+        ackLabel.classList.add('nudge');
+      }
+      if (checkbox) checkbox.focus();
+    }
+    return;
+  }
   if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
   if (e.key === 'Escape') {
     if (document.getElementById('detailBackdrop').classList.contains('open')) closeModal();
@@ -1470,6 +1738,7 @@ updateMap();
 renderPanel();
 buildPrintSheet();
 applyHashState();
+initDisclaimerGate();
 window.addEventListener('resize', () => map.invalidateSize());
 </script>
 </body>
