@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow" />
 <title>Madeira 2027 — Optional Day Plans, Walks and Activities</title>
 <meta name="description" content="Interactive map, 8 optional day plans, SIGA public transport routes, individual SIMplifica permits, safety hazards, and practicalities for Madeira (8–17 March 2027)." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -342,6 +343,35 @@ button { font-family: inherit; cursor: pointer; }
   font-size: 18px; display: flex; align-items: center; justify-content: center;
 }
 .detail-body { flex: 1; overflow-y: auto; padding: 16px; }
+.detail-credit {
+  background: #f1f5f9; border-bottom: 1px solid var(--border);
+  padding: 6px 16px; font-size: 11px; line-height: 1.4; color: var(--muted);
+  flex-shrink: 0;
+}
+.detail-credit a { color: var(--brand); text-decoration: underline; text-underline-offset: 2px; }
+.loc-credit {
+  margin-top: 6px; font-size: 10px; line-height: 1.35; color: #64748b;
+  word-break: break-word;
+}
+.loc-credit a { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
+.loc-credit a:hover { color: var(--brand); }
+.credit-details summary {
+  cursor: pointer; font-weight: 800; font-size: 13px; color: var(--brand);
+  list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.credit-details summary::-webkit-details-marker { display: none; }
+.credit-details summary::after { content: '▸'; font-size: 12px; color: var(--muted); transition: transform 0.15s; }
+.credit-details[open] summary::after { transform: rotate(90deg); }
+.credit-list {
+  margin: 10px 0 0; padding: 0; list-style: none;
+  display: flex; flex-direction: column; gap: 6px;
+  max-height: 320px; overflow-y: auto;
+}
+.credit-list li {
+  font-size: 11px; line-height: 1.4; color: var(--text);
+  padding: 6px 8px; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 8px;
+}
+.credit-list li a { color: var(--brand); font-weight: 600; }
 .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin: 12px 0; }
 .detail-kv { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; font-size: 12px; line-height: 1.4; }
 .detail-kv .k { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); display: block; margin-bottom: 3px; }
@@ -732,6 +762,7 @@ body.tv-mode .brand-title { font-size: 20px; }
       </div>
       <button class="detail-close" id="detClose" aria-label="Close details">&times;</button>
     </div>
+    <div class="detail-credit" id="detCredit"></div>
     <div class="detail-body" id="detBody"></div>
   </div>
 </div>
@@ -812,6 +843,38 @@ const locById = Object.fromEntries(DATA.locations.map(l => [l.id, l]));
 const dayByNum = Object.fromEntries(DATA.days.map(d => [d.day, d]));
 const DIFF_EMOJI = { Easy: '🟢', Moderate: '🟡', Hard: '🟠', Strenuous: '🔴' };
 const DIFF_COLOR = { Easy: '#16a34a', Moderate: '#d97706', Hard: '#ea580c', Strenuous: '#dc2626' };
+
+// Verified Wikimedia Commons Creative Commons & Public Domain Image Credits
+const PHOTO_CREDITS = {"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Catedral%2C_Funchal%2C_Madeira%2C_Portugal%2C_2019-05-29%2C_DD_34.jpg/960px-Catedral%2C_Funchal%2C_Madeira%2C_Portugal%2C_2019-05-29%2C_DD_34.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail": {"title": "Catedral, Funchal, Madeira, Portugal, 2019-05-29, DD 34.jpg", "author": "Diego Delso", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Catedral,_Funchal,_Madeira,_Portugal,_2019-05-29,_DD_34.jpg"}, "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/S%C3%A3o_Martinho_%28Madeira%2C_Portugal%29%2C_Praia_Formosa_--_2025_--_0656.jpg/960px-S%C3%A3o_Martinho_%28Madeira%2C_Portugal%29%2C_Praia_Formosa_--_2025_--_0656.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail": {"title": "São Martinho (Madeira, Portugal), Praia Formosa -- 2025 -- 0656.jpg", "author": "Dietmar Rabich", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:S%C3%A3o_Martinho_(Madeira,_Portugal),_Praia_Formosa_--_2025_--_0656.jpg"}, "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Capela_de_Nossa_Senhora_de_F%C3%A1tima_in_S%C3%A3o_Vicente%2C_Madeira%2C_2023_May.jpg/960px-Capela_de_Nossa_Senhora_de_F%C3%A1tima_in_S%C3%A3o_Vicente%2C_Madeira%2C_2023_May.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail": {"title": "Capela de Nossa Senhora de Fátima in São Vicente, Madeira, 2023 May.jpg", "author": "Simo Räsänen", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Capela_de_Nossa_Senhora_de_F%C3%A1tima_in_S%C3%A3o_Vicente,_Madeira,_2023_May.jpg"}, "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Steilklippe_Cabo_Girao_-_Madeira.jpg/960px-Steilklippe_Cabo_Girao_-_Madeira.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail": {"title": "Steilklippe Cabo Girao - Madeira.jpg", "author": "Otto Domes", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Steilklippe_Cabo_Girao_-_Madeira.jpg"}, "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Porto_Moniz_%28Madeira%2C_Portugal%29%2C_Piscinas_Naturais_do_Porto_Moniz_--_2025_--_1779.jpg/960px-Porto_Moniz_%28Madeira%2C_Portugal%29%2C_Piscinas_Naturais_do_Porto_Moniz_--_2025_--_1779.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail": {"title": "Porto Moniz (Madeira, Portugal), Piscinas Naturais do Porto Moniz -- 2025 -- 1779.jpg", "author": "Dietmar Rabich", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Porto_Moniz_(Madeira,_Portugal),_Piscinas_Naturais_do_Porto_Moniz_--_2025_--_1779.jpg"}, "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Paul_da_Serra_-_from_Encumeada_to_Raba%C3%A7al.jpg/960px-Paul_da_Serra_-_from_Encumeada_to_Raba%C3%A7al.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail": {"title": "Paul da Serra - from Encumeada to Rabaçal.jpg", "author": "Coeli", "license": "Public domain", "licenseUrl": "", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paul_da_Serra_-_from_Encumeada_to_Raba%C3%A7al.jpg"}, "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Pico_Ruivo%2C_Madeira%2C_Gipfelbereich.jpg/960px-Pico_Ruivo%2C_Madeira%2C_Gipfelbereich.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail": {"title": "Pico Ruivo, Madeira, Gipfelbereich.jpg", "author": "GerritR", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pico_Ruivo,_Madeira,_Gipfelbereich.jpg"}, "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Mirador_del_Velo_de_Novia%2C_Seixal%2C_Madeira%2C_Portugal%2C_2019-05-30%2C_DD_68.jpg/960px-Mirador_del_Velo_de_Novia%2C_Seixal%2C_Madeira%2C_Portugal%2C_2019-05-30%2C_DD_68.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail": {"title": "Mirador del Velo de Novia, Seixal, Madeira, Portugal, 2019-05-30, DD 68.jpg", "author": "Diego Delso", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mirador_del_Velo_de_Novia,_Seixal,_Madeira,_Portugal,_2019-05-30,_DD_68.jpg"}, "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Santa_Maria_Maior_%28Madeira%2C_Portugal%29%2C_Jardim_Bot%C3%A2nico_da_Madeira%2C_Blick_nach_Osten_--_2025_--_1825.jpg/960px-Santa_Maria_Maior_%28Madeira%2C_Portugal%29%2C_Jardim_Bot%C3%A2nico_da_Madeira%2C_Blick_nach_Osten_--_2025_--_1825.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail": {"title": "Santa Maria Maior (Madeira, Portugal), Jardim Botânico da Madeira, Blick nach Osten -- 2025 -- 1825.jpg", "author": "Dietmar Rabich", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Santa_Maria_Maior_(Madeira,_Portugal),_Jardim_Bot%C3%A2nico_da_Madeira,_Blick_nach_Osten_--_2025_--_1825.jpg"}, "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Floresta_Laurissilva%2C_Miradouro_dos_Balc%C3%B5es%2C_Ribeiro_Frio.jpg/960px-Floresta_Laurissilva%2C_Miradouro_dos_Balc%C3%B5es%2C_Ribeiro_Frio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail": {"title": "Floresta Laurissilva, Miradouro dos Balcões, Ribeiro Frio.jpg", "author": "Ricardo Martins", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Floresta_Laurissilva,_Miradouro_dos_Balc%C3%B5es,_Ribeiro_Frio.jpg"}, "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Levada_dos_Tornos%2C_Madeira%2C_view_back_to_valley.jpg/960px-Levada_dos_Tornos%2C_Madeira%2C_view_back_to_valley.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail": {"title": "Levada dos Tornos, Madeira, view back to valley.jpg", "author": "Gerda Arendt", "license": "CC0 1.0", "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Levada_dos_Tornos,_Madeira,_view_back_to_valley.jpg"}, "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Funchal_%28Madeira%2C_Portugal%29%2C_Telef%C3%A9rico_Funchal-Monte%2C_Talstation_--_2025_--_1194.jpg/960px-Funchal_%28Madeira%2C_Portugal%29%2C_Telef%C3%A9rico_Funchal-Monte%2C_Talstation_--_2025_--_1194.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail": {"title": "Funchal (Madeira, Portugal), Teleférico Funchal-Monte, Talstation -- 2025 -- 1194.jpg", "author": "Dietmar Rabich", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Funchal_(Madeira,_Portugal),_Telef%C3%A9rico_Funchal-Monte,_Talstation_--_2025_--_1194.jpg"}, "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Vista_do_Funchal_e_da_ba%C3%ADa_a_partir_de_leste%2C_Madeira_-_frente.jpg/960px-Vista_do_Funchal_e_da_ba%C3%ADa_a_partir_de_leste%2C_Madeira_-_frente.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail": {"title": "Vista do Funchal e da baía a partir de leste, Madeira - frente.jpg", "author": "Unknown author", "license": "Public domain", "licenseUrl": "", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vista_do_Funchal_e_da_ba%C3%ADa_a_partir_de_leste,_Madeira_-_frente.jpg"}, "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Funchal_%28Madeira%2C_Portugal%29%2C_Rua_de_Santa_Maria_193_--_2025_--_0952.jpg/960px-Funchal_%28Madeira%2C_Portugal%29%2C_Rua_de_Santa_Maria_193_--_2025_--_0952.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail": {"title": "Funchal (Madeira, Portugal), Rua de Santa Maria 193 -- 2025 -- 0952.jpg", "author": "Dietmar Rabich", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Funchal_(Madeira,_Portugal),_Rua_de_Santa_Maria_193_--_2025_--_0952.jpg"}, "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Ribeira_da_Janela_%28Madeira%2C_Portugal%29%2C_K%C3%BCste_--_2025_--_1557.jpg/960px-Ribeira_da_Janela_%28Madeira%2C_Portugal%29%2C_K%C3%BCste_--_2025_--_1557.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail": {"title": "Ribeira da Janela (Madeira, Portugal), Küste -- 2025 -- 1557.jpg", "author": "Dietmar Rabich", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ribeira_da_Janela_(Madeira,_Portugal),_K%C3%BCste_--_2025_--_1557.jpg"}, "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Fanal_%28Madeira%2C_Portugal%29%2C_Lorbeerwald_--_2025_--_1532.jpg/960px-Fanal_%28Madeira%2C_Portugal%29%2C_Lorbeerwald_--_2025_--_1532.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail": {"title": "Fanal (Madeira, Portugal), Lorbeerwald -- 2025 -- 1532.jpg", "author": "Dietmar Rabich", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fanal_(Madeira,_Portugal),_Lorbeerwald_--_2025_--_1532.jpg"}, "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Casario_e_muros_sobre_a_Praia_do_Porto_do_Seixal_em_2016_%2830512549384%29.jpg/960px-Casario_e_muros_sobre_a_Praia_do_Porto_do_Seixal_em_2016_%2830512549384%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail": {"title": "Casario e muros sobre a Praia do Porto do Seixal em 2016 (30512549384).jpg", "author": "alljengi", "license": "CC BY-SA 2.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Casario_e_muros_sobre_a_Praia_do_Porto_do_Seixal_em_2016_(30512549384).jpg"}, "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Forte_de_S%C3%A3o_Tiago_-_Funchal_06.jpg/960px-Forte_de_S%C3%A3o_Tiago_-_Funchal_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail": {"title": "Forte de São Tiago - Funchal 06.jpg", "author": "H. Zell", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Forte_de_S%C3%A3o_Tiago_-_Funchal_06.jpg"}, "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Ponta_do_Sol%2C_Madeira_-_Jan_2012_-_01.jpg/960px-Ponta_do_Sol%2C_Madeira_-_Jan_2012_-_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail": {"title": "Ponta do Sol, Madeira - Jan 2012 - 01.jpg", "author": "Stephen Colebourne", "license": "CC BY 2.0", "licenseUrl": "https://creativecommons.org/licenses/by/2.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ponta_do_Sol,_Madeira_-_Jan_2012_-_01.jpg"}, "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Vista_desde_el_pico_de_Arieiro%2C_Madeira%2C_Portugal%2C_2019-05-30%2C_DD_147-153_PAN.jpg/960px-Vista_desde_el_pico_de_Arieiro%2C_Madeira%2C_Portugal%2C_2019-05-30%2C_DD_147-153_PAN.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail": {"title": "Vista desde el pico de Arieiro, Madeira, Portugal, 2019-05-30, DD 147-153 PAN.jpg", "author": "Diego Delso", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vista_desde_el_pico_de_Arieiro,_Madeira,_Portugal,_2019-05-30,_DD_147-153_PAN.jpg"}, "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Caminho_Real_do_Paul_do_Mar-001.JPG/960px-Caminho_Real_do_Paul_do_Mar-001.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail": {"title": "Caminho Real do Paul do Mar-001.JPG", "author": "Harald Lordick", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caminho_Real_do_Paul_do_Mar-001.JPG"}, "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Padel_court_Nsambya.jpg/960px-Padel_court_Nsambya.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail": {"title": "Padel court Nsambya.jpg", "author": "Samson Ssemakadde", "license": "CC0 1.0", "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Padel_court_Nsambya.jpg"}, "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Ponta_de_S%C3%A3o_Louren%C3%A7o_north_north_east.jpg/960px-Ponta_de_S%C3%A3o_Louren%C3%A7o_north_north_east.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail": {"title": "Ponta de São Lourenço north north east.jpg", "author": "Richard Bartz", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ponta_de_S%C3%A3o_Louren%C3%A7o_north_north_east.jpg"}, "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Levada_do_Moinho_02.jpg/960px-Levada_do_Moinho_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail": {"title": "Levada do Moinho 02.jpg", "author": "Sarang", "license": "Public domain", "licenseUrl": "", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Levada_do_Moinho_02.jpg"}, "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Rebenta%C3%A7%C3%A3o_ao_p%C3%A9_da_Penha_de_%C3%81guia_no_Porto_da_Cruz_em_2023_%2852792853086%29.jpg/960px-Rebenta%C3%A7%C3%A3o_ao_p%C3%A9_da_Penha_de_%C3%81guia_no_Porto_da_Cruz_em_2023_%2852792853086%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail": {"title": "Rebentação ao pé da Penha de Águia no Porto da Cruz em 2023 (52792853086).jpg", "author": "Claus Antes", "license": "CC BY-SA 2.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rebenta%C3%A7%C3%A3o_ao_p%C3%A9_da_Penha_de_%C3%81guia_no_Porto_da_Cruz_em_2023_(52792853086).jpg"}, "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Faj%C3%A3_dos_Padres_-_Propriedade_Agr%C3%ADcola_da_Madeira.jpg/960px-Faj%C3%A3_dos_Padres_-_Propriedade_Agr%C3%ADcola_da_Madeira.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail": {"title": "Fajã dos Padres - Propriedade Agrícola da Madeira.jpg", "author": "Pedro Miguel Monteiro", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Faj%C3%A3_dos_Padres_-_Propriedade_Agr%C3%ADcola_da_Madeira.jpg"}, "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Funchal_%28Madeira%2C_Portugal%29%2C_Museu_CR7_--_2025_--_1315.jpg/960px-Funchal_%28Madeira%2C_Portugal%29%2C_Museu_CR7_--_2025_--_1315.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail": {"title": "Funchal (Madeira, Portugal), Museu CR7 -- 2025 -- 1315.jpg", "author": "Dietmar Rabich", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Funchal_(Madeira,_Portugal),_Museu_CR7_--_2025_--_1315.jpg"}, "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/2016._Carros_de_cesto_do_Monte._Monte._Funchal._Madeira._Portugal.jpg/960px-2016._Carros_de_cesto_do_Monte._Monte._Funchal._Madeira._Portugal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail": {"title": "2016. Carros de cesto do Monte. Monte. Funchal. Madeira. Portugal.jpg", "author": "Luis Miguel Bugallo Sánchez (Lmbuga)", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:2016._Carros_de_cesto_do_Monte._Monte._Funchal._Madeira._Portugal.jpg"}, "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Madeira_-_Levada_das_25_Fontes_%2823996176694%29.jpg/960px-Madeira_-_Levada_das_25_Fontes_%2823996176694%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail": {"title": "Madeira - Levada das 25 Fontes (23996176694).jpg", "author": "Mike Finn (muffinn) from Worcester, UK", "license": "CC BY 2.0", "licenseUrl": "https://creativecommons.org/licenses/by/2.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Madeira_-_Levada_das_25_Fontes_(23996176694).jpg"}, "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/C%C3%A2mara_de_Lobos_%28Madeira%2C_Portugal%29%2C_Porto_de_C%C3%A2mara_de_Lobos_--_2025_--_1898.jpg/960px-C%C3%A2mara_de_Lobos_%28Madeira%2C_Portugal%29%2C_Porto_de_C%C3%A2mara_de_Lobos_--_2025_--_1898.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail": {"title": "Câmara de Lobos (Madeira, Portugal), Porto de Câmara de Lobos -- 2025 -- 1898.jpg", "author": "Dietmar Rabich", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:C%C3%A2mara_de_Lobos_(Madeira,_Portugal),_Porto_de_C%C3%A2mara_de_Lobos_--_2025_--_1898.jpg"}, "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Z%C3%A1toka_Machico_2009.JPG/960px-Z%C3%A1toka_Machico_2009.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail": {"title": "Zátoka Machico 2009.JPG", "author": "Zarco", "license": "Public domain", "licenseUrl": "", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Z%C3%A1toka_Machico_2009.JPG"}, "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Tree_trunk_near_Ribeiro_Frio_at_Levada_do_Furado_in_Porto_da_Cruz%2C_Machico%2C_Madeira%2C_2023_May.jpg/960px-Tree_trunk_near_Ribeiro_Frio_at_Levada_do_Furado_in_Porto_da_Cruz%2C_Machico%2C_Madeira%2C_2023_May.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail": {"title": "Tree trunk near Ribeiro Frio at Levada do Furado in Porto da Cruz, Machico, Madeira, 2023 May.jpg", "author": "Simo Räsänen", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tree_trunk_near_Ribeiro_Frio_at_Levada_do_Furado_in_Porto_da_Cruz,_Machico,_Madeira,_2023_May.jpg"}, "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Blick_vom_Miradouro_da_Eira_da_Achada_nach_Ponta_Delgada.jpg/960px-Blick_vom_Miradouro_da_Eira_da_Achada_nach_Ponta_Delgada.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail": {"title": "Blick vom Miradouro da Eira da Achada nach Ponta Delgada.jpg", "author": "GerritR", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blick_vom_Miradouro_da_Eira_da_Achada_nach_Ponta_Delgada.jpg"}, "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Eastern_part_of_Funchal%2C_Ponta_do_Garajau%2C_statue_of_Cristo_Rei_and_Desertas_Islands._Madeira%2C_Portugal.jpg/960px-Eastern_part_of_Funchal%2C_Ponta_do_Garajau%2C_statue_of_Cristo_Rei_and_Desertas_Islands._Madeira%2C_Portugal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail": {"title": "Eastern part of Funchal, Ponta do Garajau, statue of Cristo Rei and Desertas Islands. Madeira, Portugal.jpg", "author": "Ввласенко", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eastern_part_of_Funchal,_Ponta_do_Garajau,_statue_of_Cristo_Rei_and_Desertas_Islands._Madeira,_Portugal.jpg"}, "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/2011-03-05_03-13_Madeira_201_Monte%2C_Jardim_tropical_Monte_Palace.jpg/960px-2011-03-05_03-13_Madeira_201_Monte%2C_Jardim_tropical_Monte_Palace.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail": {"title": "2011-03-05 03-13 Madeira 201 Monte, Jardim tropical Monte Palace.jpg", "author": "Allie_Caulfield", "license": "CC BY 2.0", "licenseUrl": "https://creativecommons.org/licenses/by/2.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:2011-03-05_03-13_Madeira_201_Monte,_Jardim_tropical_Monte_Palace.jpg"}, "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Poncha.JPG/330px-Poncha.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail": {"title": "Poncha.JPG", "author": "Koshelyev", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Poncha.JPG"}, "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Funchal_%28Madeira%2C_Portugal%29%2C_Mercado_dos_Lavradores_--_2025_--_0999.jpg/960px-Funchal_%28Madeira%2C_Portugal%29%2C_Mercado_dos_Lavradores_--_2025_--_0999.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail": {"title": "Funchal (Madeira, Portugal), Mercado dos Lavradores -- 2025 -- 0999.jpg", "author": "Dietmar Rabich", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Funchal_(Madeira,_Portugal),_Mercado_dos_Lavradores_--_2025_--_0999.jpg"}, "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Estrada_do_Larano%2C_Porto_da_Cruz%2C_Madeira%2C_c._1900_-_Image_207375.jpg/960px-Estrada_do_Larano%2C_Porto_da_Cruz%2C_Madeira%2C_c._1900_-_Image_207375.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail": {"title": "Estrada do Larano, Porto da Cruz, Madeira, c. 1900 - Image 207375.jpg", "author": "Unknown author", "license": "Public domain", "licenseUrl": "", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Estrada_do_Larano,_Porto_da_Cruz,_Madeira,_c._1900_-_Image_207375.jpg"}};
+
+function escHtml(s) {
+  return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function renderPhotoCreditHtml(url, compact) {
+  const c = PHOTO_CREDITS[url];
+  if (!c) return '';
+  const stop = compact ? ' onclick="event.stopPropagation()"' : '';
+  const licHtml = c.licenseUrl
+    ? `<a href="${c.licenseUrl}" target="_blank" rel="noopener"${stop}>${escHtml(c.license)}</a>`
+    : escHtml(c.license);
+  const srcHtml = `<a href="${c.sourceUrl}" target="_blank" rel="noopener"${stop}>Wikimedia Commons</a>`;
+  if (compact) {
+    const by = c.author && c.author !== 'Unknown author' ? `Photo: ${escHtml(c.author)} · ` : 'Photo: ';
+    return `<div class="loc-credit">📷 ${by}${licHtml} · ${srcHtml}</div>`;
+  }
+  const titleLink = `<a href="${c.sourceUrl}" target="_blank" rel="noopener">${escHtml(c.title)}</a>`;
+  const byText = c.author && c.author !== 'Unknown author' ? ` by <strong>${escHtml(c.author)}</strong>` : ' (Unknown author)';
+  return `📷 <strong>Photo:</strong> ${titleLink}${byText} · ${licHtml} via Wikimedia Commons`;
+}
+
+function setDetailCredit(url) {
+  const el = document.getElementById('detCredit');
+  if (!el) return;
+  const html = renderPhotoCreditHtml(url, false);
+  el.innerHTML = html;
+  el.style.display = html ? 'block' : 'none';
+}
 
 // Fallback SVG data URI if a photo fails offline
 function fallbackSvg(label) {
@@ -985,8 +1048,10 @@ function updateMap() {
 function openLocationModal(loc, subOverride) {
   const d = dayByNum[loc.day];
   const img = document.getElementById('detImg');
-  img.src = (subOverride && subOverride.photo) || loc.photo;
+  const photoUrl = (subOverride && subOverride.photo) || loc.photo;
+  img.src = photoUrl;
   img.onerror = () => { img.src = fallbackSvg(loc.shortName); };
+  setDetailCredit(photoUrl);
 
   document.getElementById('detTitle').textContent = subOverride ? `${subOverride.name} (Part of #${loc.rank})` : `#${loc.rank} · ${loc.name}`;
   document.getElementById('detBadges').innerHTML = `
@@ -1034,6 +1099,7 @@ function openVillaModal() {
   const dec = v.decathlon;
   const img = document.getElementById('detImg');
   img.src = v.photo; img.onerror = () => { img.src = fallbackSvg('Villa Base'); };
+  setDetailCredit(v.photo);
   document.getElementById('detTitle').textContent = v.name;
   document.getElementById('detBadges').innerHTML = `<span class="badge" style="background:#f59e0b;color:#fff">🏠 Verified Villa Base</span><span class="badge tier-1">8–17 Mar 2027</span>`;
   document.getElementById('detBody').innerHTML = `
@@ -1068,6 +1134,7 @@ function openVillaModal() {
 function openExtraModal(ex) {
   const img = document.getElementById('detImg');
   img.src = ex.photo; img.onerror = () => { img.src = fallbackSvg(ex.name); };
+  setDetailCredit(ex.photo);
   document.getElementById('detTitle').textContent = ex.name;
   document.getElementById('detBadges').innerHTML = `<span class="badge" style="background:#7c3aed;color:#fff">✨ Optional Extra</span><span class="badge diff-${ex.difficulty}">${DIFF_EMOJI[ex.difficulty]} ${ex.difficulty}</span>${ex.isGroup ? `<span class="group-badge">${ex.groupLabel}</span>` : ''}`;
   document.getElementById('detBody').innerHTML = `
@@ -1088,6 +1155,7 @@ function openExtraModal(ex) {
 function openDiningModal(d) {
   const img = document.getElementById('detImg');
   img.src = d.photo; img.onerror = () => { img.src = fallbackSvg(d.name); };
+  setDetailCredit(d.photo);
   document.getElementById('detTitle').textContent = d.name;
   document.getElementById('detBadges').innerHTML = `<span class="badge" style="background:#b45309;color:#fff">🍽️ Evening Reference (After 17:00)</span><span class="badge tier-1">${d.estCost}</span>${d.isGroupBooking ? `<span class="group-badge">👥 Group Table Booking</span>` : ''}`;
   document.getElementById('detBody').innerHTML = `
@@ -1203,6 +1271,7 @@ function renderScheduleTab(el) {
           <span class="badge diff-${loc.difficulty}">${DIFF_EMOJI[loc.difficulty]} ${loc.difficulty}</span>
           ${loc.hazardTags.slice(0,2).map(h => `<span class="hazard-chip">⚠️ ${h}</span>`).join('')}
         </div>
+        ${renderPhotoCreditHtml(loc.photo, true)}
       </div>
     </div>
   `).join('');
@@ -1289,6 +1358,7 @@ function renderDirectoryTab(el) {
             <span class="badge ${loc.permit.required?'permit-yes':'permit-no'}">${loc.permit.required?'🎟️ SIMplifica':'✅ No Permit'}</span>
             ${loc.hazardTags[0] ? `<span class="hazard-chip">⚠️ ${loc.hazardTags[0]}</span>` : ''}
           </div>
+          ${renderPhotoCreditHtml(loc.photo, true)}
         </div>
       </div>
     `;
@@ -1429,6 +1499,22 @@ function renderSafetyTab(el) {
         </tbody>
       </table>
     </div>
+
+    <details class="card credit-details">
+      <summary>📷 Photo Credits &amp; Creative Commons Licences (${Object.keys(PHOTO_CREDITS).length} Images)</summary>
+      <div style="font-size:11.5px;color:var(--muted);line-height:1.45;margin-top:8px">
+        All photographs in this guide are sourced from <strong>Wikimedia Commons</strong> and used under their respective <strong>Creative Commons</strong> licences (CC BY, CC BY-SA, CC0) or Public Domain. Click any photo title or licence link below for full source details and licence terms.
+      </div>
+      <ul class="credit-list">
+        ${Object.values(PHOTO_CREDITS).map(c => {
+          const lic = c.licenseUrl
+            ? `<a href="${c.licenseUrl}" target="_blank" rel="noopener">${escHtml(c.license)}</a>`
+            : `<strong>${escHtml(c.license)}</strong>`;
+          const by = c.author && c.author !== 'Unknown author' ? ` — ${escHtml(c.author)}` : ' — Unknown author';
+          return `<li><a href="${c.sourceUrl}" target="_blank" rel="noopener">${escHtml(c.title)}</a>${by} · ${lic} (Wikimedia Commons)</li>`;
+        }).join('')}
+      </ul>
+    </details>
   `;
 }
 
@@ -1452,6 +1538,7 @@ function renderExtrasTab(el) {
             <span class="badge diff-${ex.difficulty}">${DIFF_EMOJI[ex.difficulty]} ${ex.difficulty}</span>
             <span class="badge tier-3">${ex.cost.split('·')[0]}</span>
           </div>
+          ${renderPhotoCreditHtml(ex.photo, true)}
         </div>
       </div>
     `).join('')}
@@ -1475,6 +1562,7 @@ function renderDiningTab(el) {
             <span class="badge tier-1">${d.estCost}</span>
             ${d.isGroupBooking ? `<span class="group-badge" style="font-size:10px;padding:2px 6px">👥 Group Table Booking</span>` : `<span class="badge permit-no">Walk-In · No Booking</span>`}
           </div>
+          ${renderPhotoCreditHtml(d.photo, true)}
         </div>
       </div>
     `).join('')}
