@@ -732,6 +732,7 @@ body.tv-mode .brand-title { font-size: 20px; }
         <label class="legend-row"><input type="checkbox" id="chkCable" checked /> <span class="line-swatch line-cable"></span> Cable Cars &amp; Toboggan</label>
         <label class="legend-row"><input type="checkbox" id="chkExtras" /> <span style="color:#7c3aed;font-weight:800">★</span> Optional Extras (Padel/Marina)</label>
         <label class="legend-row"><input type="checkbox" id="chkDining" /> <span style="color:#b45309;font-weight:800">🍽</span> Evening Dining &amp; Poncha</label>
+        <div style="margin-top:6px;padding-top:5px;border-top:1px solid var(--border);font-size:10px;line-height:1.35;color:var(--muted)">🧭 <strong>Overview only:</strong> You are responsible for your own navigation — use offline trail maps &amp; official signage on hikes.</div>
       </div>
     </main>
   </div>
@@ -788,8 +789,8 @@ body.tv-mode .brand-title { font-size: 20px; }
       <div class="disclaimer-item risk">
         <div class="disclaimer-ico" aria-hidden="true">🥾</div>
         <div>
-          <h3>2. Undertake Walks &amp; Activities at Your Own Risk</h3>
-          <p>Madeira's mountain peaks, levadas, coastal cliffs, and ocean pools are incredible, but they can involve steep drops, exposed paths, fast-changing weather, and strong surf. Anyone using this guide chooses and undertakes walks, travel, and activities entirely at their own risk, based on their own fitness, gear, and local conditions on the day. This page is shared purely for informal planning, and the publisher accepts no responsibility or liability for any injury, loss, or damages incurred.</p>
+          <h3>2. Your Own Navigation, Safety &amp; Risk</h3>
+          <p>Madeira's mountain peaks, levadas, coastal cliffs, and ocean pools are incredible, but they can involve steep drops, exposed paths, fast-changing weather, and strong surf. Anyone using this guide is responsible for their own navigation and personal safety — please use dedicated offline trail maps/GPS and official signage rather than relying on this overview map, and only undertake walks, travel, and activities suited to your own fitness, gear, and conditions on the day. All activities are undertaken entirely at your own risk, and the publisher accepts no responsibility or liability for any injury, loss, or damages incurred.</p>
         </div>
       </div>
     </div>
@@ -797,7 +798,7 @@ body.tv-mode .brand-title { font-size: 20px; }
     <div class="disclaimer-footer">
       <label class="disclaimer-ack" id="disclaimerAckLabel" for="disclaimerAck">
         <input type="checkbox" id="disclaimerAck" />
-        <span><strong>I understand and acknowledge both notes above</strong> — this content is AI-generated and should be verified from trusted sources, and I undertake any walks or activities entirely at my own risk.</span>
+        <span><strong>I understand and acknowledge both notes above</strong> — this content is AI-generated and should be verified from trusted sources, and I am responsible for my own navigation and safety, undertaking any walks or activities entirely at my own risk.</span>
       </label>
       <button type="button" class="disclaimer-btn" id="disclaimerContinue" disabled>
         <span>Continue to Madeira 2027 Guide</span>
@@ -1488,7 +1489,7 @@ function renderSafetyTab(el) {
     <h3 style="margin:0 0 8px;font-size:15px;color:var(--brand)">⚠️ Major Safety Hazards &amp; Booking Checklist</h3>
 
     <div class="info-callout" style="margin-bottom:10px">
-      <strong>Self-Guided Reference Only:</strong> This guide is for independent planning — not a guided or led itinerary. Assess your own fitness, weather, gear, and insurance and participate at your own discretion.
+      <strong>Self-Guided Reference Only (Own Navigation &amp; Safety):</strong> This guide is for independent planning — not a guided or led itinerary. You are responsible for your own navigation and personal safety: bring dedicated offline maps/GPS, follow official trail markers, and assess your own fitness, weather, gear, and insurance before participating.
     </div>
 
     <div class="hazard-box" style="margin-top:0">
@@ -1621,7 +1622,7 @@ function buildPrintSheet() {
     <div><strong>Dates:</strong> Mon 8 Mar – Wed 17 Mar 2027 (8 Optional Day Plans: Tue 9 – Tue 16 Mar, 09:00–17:00; Arrival/Departure unscheduled) · <strong>Base Villa:</strong> ${DATA.villa.address} (${DATA.villa.coords[0].toFixed(5)}, ${DATA.villa.coords[1].toFixed(5)}) · <strong>Nearby Decathlon Funchal:</strong> ${DATA.villa.decathlon.address} (~1.6 km / 4–5 min drive, daily 09:00–21:00)</div>
     <div class="p-alert">
       <strong>URGENT SIMPLIFICA ALERT:</strong> March 2027 PR trail slots (180-day window) are OPEN NOW at <strong>simplifica.madeira.gov.pt</strong>. Book your own permits for whichever walks you want to do — PR1 (€10.50), PR6/6.1 (€4.50–€9), PR8 (€4.50) &amp; PR11 (€4.50) — and download QR codes offline! (Dates finish 2 weeks before 1 Apr 2027 fee hike.)<br>
-      <strong>SELF-GUIDED &amp; AI-GENERATED:</strong> This guide was created with AI for informal planning — always verify routes, trail status, timetables, and fees with official sources. All walks and activities are undertaken entirely at your own risk; the publisher accepts no responsibility for any injury, loss, or damages.<br>
+      <strong>SELF-GUIDED &amp; AI-GENERATED:</strong> This guide was created with AI for informal planning — always verify routes, trail status, timetables, and fees with official sources. You are responsible for your own navigation and safety (use dedicated offline trail maps &amp; local signage). All walks and activities are undertaken entirely at your own risk; the publisher accepts no responsibility for any injury, loss, or damages.<br>
       <strong>👥 EXPLICIT GROUP ITEMS ONLY:</strong> Large restaurant table reservations (8+ seats, 1–2 weeks ahead), 4-player Padel courts, or explicitly opted-in private vehicle/boat charters.<br>
       <strong>SUNDAY 14 MAR NOTE:</strong> Monte Toboggan &amp; Mercado dos Lavradores are CLOSED Sundays (scheduled Tue 9 Mar instead).
     </div>
